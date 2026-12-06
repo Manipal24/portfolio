@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Manipalreddy Anam - Software Engineer</title>
+  <meta name="description" content="Software engineer · Python, systems, testing, AI/ML · Hyderabad. Open to IT software roles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #050505;
+      --void: #0a0a0c;
+      --panel: #111116;
+      --line: rgba(255,255,255,0.08);
+      --text: #f4f0ea;
+      --muted: #9a9388;
+      --gold: #e8c07a;
+      --gold-dim: #c9a05a;
+      --cyan: #6ec8c0;
+      --font: "Outfit", system-ui, sans-serif;
+      --display: "Bebas Neue", Impact, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--black);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--gold); color: #000; }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+      mix-blend-mode: overlay;
+    }
+    .frame { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 1.75rem;
+      background: linear-gradient(to bottom, rgba(5,5,5,0.94), transparent);
+    }
+    .topbar .mark { font-family: var(--display); font-size: 1.3rem; letter-spacing: 0.14em; }
+    .topbar .mark span { color: var(--gold); }
+    .topbar nav { display: flex; gap: 1.6rem; align-items: center; }
+    .topbar nav a {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted); transition: color .2s;
+    }
+    .topbar nav a:hover { color: var(--gold); }
+    .topbar .reel {
+      font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(232,192,122,0.4); padding: 0.45rem 0.85rem;
+    }
+    .scene-open {
+      min-height: 100vh; display: grid; place-items: center; position: relative;
+      text-align: center; padding: 6rem 1.5rem 4rem;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 28%, rgba(232,192,122,0.1), transparent 55%),
+        radial-gradient(ellipse 45% 35% at 50% 85%, rgba(110,200,192,0.05), transparent 50%),
+        var(--black);
+    }
+    .scene-open .production {
+      font-size: 0.68rem; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.75rem; animation: fadeUp 1s ease both;
+    }
+    .scene-open h1 {
+      font-family: var(--display); font-size: clamp(3.6rem, 13vw, 8.5rem);
+      line-height: 0.9; letter-spacing: 0.02em; animation: fadeUp 1.1s 0.12s ease both;
+    }
+    .scene-open h1 .line2 {
+      display: block;
+      background: linear-gradient(90deg, var(--gold), #f5e6c8, var(--gold-dim));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .scene-open .role-line {
+      margin-top: 1.25rem; font-size: 0.8rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold); animation: fadeUp 1.1s 0.22s ease both;
+    }
+    .scene-open .tagline {
+      margin-top: 1.25rem; font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 300;
+      color: var(--muted); max-width: 34ch; margin-left: auto; margin-right: auto;
+      animation: fadeUp 1.1s 0.32s ease both;
+    }
+    .scene-open .credits-row {
+      margin-top: 2.75rem; display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 2.25rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); animation: fadeUp 1.1s 0.42s ease both;
+    }
+    .scene-open .credits-row strong {
+      display: block; color: var(--text); font-weight: 500; letter-spacing: 0.04em;
+      margin-top: 0.3rem; text-transform: none; font-size: 0.95rem;
+    }
+    .scroll-cue {
+      position: absolute; bottom: 1.75rem; left: 50%; transform: translateX(-50%);
+      font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--muted); animation: pulse 2.5s ease infinite;
+    }
+    .scroll-cue::after {
+      content: ""; display: block; width: 1px; height: 36px; margin: 0.55rem auto 0;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    .scene-label { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+    .scene-label .num {
+      font-family: var(--display); font-size: 2.75rem;
+      color: rgba(232,192,122,0.22); line-height: 1;
+    }
+    .scene-label .title {
+      font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold);
+    }
+    .scene-label .sub { font-size: 0.88rem; color: var(--muted); margin-top: 0.15rem; }
+    .scene { padding: 5rem 0; }
+    .scene-about {
+      background: var(--void); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 2.5rem; align-items: start;
+    }
+    .poster {
+      aspect-ratio: 3/4; max-height: 520px; border-radius: 4px;
+      background:
+        linear-gradient(160deg, rgba(232,192,122,0.14), transparent 42%),
+        linear-gradient(to top, #050505 8%, transparent 42%),
+        radial-gradient(circle at 28% 22%, #2a3540, #0d1015 70%);
+      border: 1px solid var(--line); position: relative; display: flex;
+      flex-direction: column; justify-content: flex-end; padding: 1.75rem;
+      box-shadow: 0 36px 70px rgba(0,0,0,0.45);
+    }
+    .poster .badge {
+      position: absolute; top: 1.2rem; left: 1.2rem; font-size: 0.62rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+      border: 1px solid rgba(232,192,122,0.4); padding: 0.35rem 0.55rem;
+    }
+    .poster h2 {
+      font-family: var(--display); font-size: 2.4rem; letter-spacing: 0.04em; line-height: 0.95;
+    }
+    .poster p { margin-top: 0.5rem; color: var(--muted); font-size: 0.88rem; font-weight: 300; }
+    .about-copy h3 {
+      font-family: var(--display); font-size: 1.85rem; letter-spacing: 0.06em;
+      margin-bottom: 1.1rem; color: var(--gold);
+    }
+    .about-copy p {
+      color: var(--muted); font-size: 1.02rem; font-weight: 300; margin-bottom: 1rem; max-width: 44ch;
+    }
+    .fit-box {
+      margin-top: 1.75rem; border: 1px solid var(--line); background: var(--panel); padding: 1.25rem 1.35rem;
+    }
+    .fit-box .label {
+      font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.75rem;
+    }
+    .fit-box ul { list-style: none; display: grid; gap: 0.45rem; }
+    .fit-box li {
+      font-size: 0.9rem; color: var(--muted); font-weight: 300; padding-left: 0.9rem; position: relative;
+    }
+    .fit-box li::before {
+      content: ""; position: absolute; left: 0; top: 0.5rem; width: 5px; height: 5px; background: var(--cyan);
+    }
+    .skill-reel {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--line); border: 1px solid var(--line);
+    }
+    .skill-cell {
+      background: var(--panel); padding: 1.6rem 1.35rem; min-height: 150px; transition: background .2s;
+    }
+    .skill-cell:hover { background: #16161c; }
+    .skill-cell .label {
+      font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.7rem;
+    }
+    .skill-cell h3 {
+      font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.04em; margin-bottom: 0.7rem;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .chip {
+      font-size: 0.74rem; color: var(--muted); border: 1px solid var(--line); padding: 0.28rem 0.5rem;
+    }
+    .feature {
+      display: grid; grid-template-columns: 0.85fr 1.15fr; min-height: 400px;
+      border: 1px solid var(--line); margin-bottom: 1.35rem; overflow: hidden;
+    }
+    .feature.reverse { grid-template-columns: 1.15fr 0.85fr; }
+    .feature.reverse .feature-visual { order: 2; }
+    .feature.reverse .feature-body { order: 1; }
+    .feature-visual {
+      position: relative; background: #0c0e12; min-height: 260px;
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .feature-visual::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 40% 40%, rgba(232,192,122,0.11), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(110,200,192,0.07), transparent 50%);
+    }
+    .feature-visual .big-num {
+      font-family: var(--display); font-size: clamp(5.5rem, 11vw, 9rem); line-height: 0.85;
+      color: rgba(255,255,255,0.04); position: absolute; right: 4%; bottom: 4%;
+    }
+    .feature-visual .center-stat { position: relative; text-align: center; z-index: 1; }
+    .feature-visual .center-stat .value {
+      font-family: var(--display); font-size: 4rem; color: var(--gold); line-height: 1;
+    }
+    .feature-visual .center-stat .caption {
+      margin-top: 0.45rem; font-size: 0.68rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .feature-visual.cyan .center-stat .value { color: var(--cyan); }
+    .feature-body {
+      padding: 2rem 1.85rem; background: var(--panel);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .feature-body .when {
+      font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.5rem;
+    }
+    .feature-body h3 {
+      font-family: var(--display); font-size: 2rem; letter-spacing: 0.04em;
+      margin-bottom: 0.85rem; line-height: 1.05;
+    }
+    .feature-body .stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.1rem; }
+    .feature-body ul { list-style: none; display: grid; gap: 0.55rem; }
+    .feature-body li {
+      font-size: 0.9rem; color: var(--muted); font-weight: 300; padding-left: 0.95rem; position: relative;
+    }
+    .feature-body li::before {
+      content: ""; position: absolute; left: 0; top: 0.5rem; width: 5px; height: 5px; background: var(--gold);
+    }
+    .credits-scene {
+      background:
+        radial-gradient(ellipse 55% 35% at 50% 0%, rgba(232,192,122,0.06), transparent 60%),
+        var(--black);
+      border-top: 1px solid var(--line);
+    }
+    .credits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .credits-block h3 {
+      font-family: var(--display); font-size: 1.4rem; letter-spacing: 0.08em;
+      color: var(--gold); margin-bottom: 1.1rem;
+    }
+    .credit-line {
+      display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0;
+      border-bottom: 1px solid var(--line); font-size: 0.92rem;
+    }
+    .credit-line .role { color: var(--muted); font-weight: 300; }
+    .credit-line .name { font-weight: 500; text-align: right; }
+    .edu-card { border: 1px solid var(--line); padding: 1.5rem; background: var(--panel); }
+    .edu-card h4 {
+      font-family: var(--display); font-size: 1.3rem; letter-spacing: 0.04em; margin-bottom: 0.35rem;
+    }
+    .edu-card p { color: var(--muted); font-size: 0.9rem; font-weight: 300; }
+    .edu-card .cgpa {
+      margin-top: 1rem; display: inline-block; font-size: 0.68rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold); border: 1px solid rgba(232,192,122,0.35);
+      padding: 0.35rem 0.65rem;
+    }
+    .end-card {
+      min-height: 65vh; display: grid; place-items: center; text-align: center; padding: 5rem 1.5rem;
+      background:
+        radial-gradient(ellipse 48% 38% at 50% 50%, rgba(232,192,122,0.09), transparent 65%),
+        var(--black);
+      border-top: 1px solid var(--line);
+    }
+    .end-card .fin {
+      font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.35rem;
+    }
+    .end-card h2 {
+      font-family: var(--display); font-size: clamp(2.8rem, 9vw, 5rem);
+      letter-spacing: 0.04em; line-height: 0.95; margin-bottom: 1rem;
+    }
+    .end-card p { color: var(--muted); font-weight: 300; max-width: 36ch; margin: 0 auto 2.25rem; }
+    .end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 1.5rem;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid transparent; transition: transform .15s, background .2s, border-color .2s; cursor: pointer;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-gold:hover { background: #f0d090; }
+    .btn-outline { border-color: rgba(255,255,255,0.2); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    footer {
+      padding: 2rem 1.5rem 2.75rem; text-align: center; font-size: 0.68rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 900px) {
+      .about-grid, .skill-reel, .feature, .feature.reverse, .credits-grid { grid-template-columns: 1fr; }
+      .feature.reverse .feature-visual, .feature.reverse .feature-body { order: unset; }
+      .topbar nav { display: none; }
+      .poster { max-height: none; aspect-ratio: 4/3; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#top" class="mark">MANIPAL<span>REDDY</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#education">Education</a>
+      <a href="#contact" class="reel">Hire me</a>
+    </nav>
+  </header>
+  <section class="scene-open" id="top">
+    <div>
+      <p class="production">Hello - thanks for stopping by</p>
+      <h1>MANIPALREDDY<span class="line2">ANAM</span></h1>
+      <p class="role-line">Software Engineer</p>
+      <p class="tagline">
+        I like building software that actually works - writing it carefully, testing it,
+        fixing what breaks, and leaving notes so the next person is not lost.
+        Open to full-time roles: remote, hybrid, or on-site, anywhere.
+      </p>
+      <div class="credits-row">
+        <div>Work style<strong>Remote · Hybrid · On-site</strong></div>
+        <div>Stack<strong>Python · SQL · Testing</strong></div>
+        <div>Also<strong>AI / ML when useful</strong></div>
+      </div>
+    </div>
+    <div class="scroll-cue">Scroll</div>
+  </section>
+  <section class="scene scene-about" id="about">
+    <div class="frame">
+      <div class="scene-label"><span class="num">01</span><div><div class="title">About</div><div class="sub">How I work</div></div></div>
+      <div class="about-grid">
+        <div class="poster">
+          <span class="badge">Open to work</span>
+          <h2>HAPPY<br/>TO WORK<br/>ANYWHERE</h2>
+          <p>Remote, hybrid, or office - India or elsewhere</p>
+        </div>
+        <div class="about-copy">
+          <h3>A BIT ABOUT ME</h3>
+          <p>I finished B.Tech in AI and Machine Learning. Most of my time goes into writing Python, thinking through data and APIs, testing properly, and taking a feature from idea to stable enough to ship.</p>
+          <p>Java is not my thing - and that is fine. What I do bring is solid software habits: Python, SQL, Git, Linux, tests, and practical ML tools when the product needs them. If your team uses something new, I am happy to learn it on the job.</p>
+          <div class="fit-box">
+            <div class="label">Where I am a good fit</div>
+            <ul>
+              <li>Software Engineer / SDE on Python-friendly teams</li>
+              <li>Backend work - APIs, data, reliability</li>
+              <li>QA / SDET if you want someone who also codes</li>
+              <li>Applied ML roles (building things, not only papers)</li>
+              <li>Remote, hybrid, or on-site - location is flexible</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="scene" id="skills">
+    <div class="frame">
+      <div class="scene-label"><span class="num">02</span><div><div class="title">Skills</div><div class="sub">What I actually use</div></div></div>
+      <div class="skill-reel">
+        <div class="skill-cell"><div class="label">Core</div><h3>SOFTWARE</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">JavaScript (basic)</span><span class="chip">OOP</span><span class="chip">REST APIs</span><span class="chip">Modular design</span></div></div>
+        <div class="skill-cell"><div class="label">Quality</div><h3>TESTING</h3><div class="chips"><span class="chip">Unit tests</span><span class="chip">Integration</span><span class="chip">Regression</span><span class="chip">Defect tracking</span><span class="chip">Code review</span></div></div>
+        <div class="skill-cell"><div class="label">Applied AI</div><h3>ML TOOLS</h3><div class="chips"><span class="chip">Scikit-Learn</span><span class="chip">YOLOv8</span><span class="chip">OpenCV</span><span class="chip">Pandas</span><span class="chip">NumPy</span></div></div>
+        <div class="skill-cell"><div class="label">Delivery</div><h3>TOOLS</h3><div class="chips"><span class="chip">Git / GitHub</span><span class="chip">GitHub Actions</span><span class="chip">Docker (basic)</span><span class="chip">Linux</span><span class="chip">CI/CD concepts</span></div></div>
+        <div class="skill-cell"><div class="label">Data</div><h3>DATABASES</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Schema design</span><span class="chip">Querying</span></div></div>
+        <div class="skill-cell"><div class="label">Team</div><h3>SOFT</h3><div class="chips"><span class="chip">Problem solving</span><span class="chip">Planning</span><span class="chip">Clear communication</span><span class="chip">Collaboration</span></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="scene" id="work">
+    <div class="frame">
+      <div class="scene-label"><span class="num">03</span><div><div class="title">Selected work</div><div class="sub">Systems I built and owned</div></div></div>
+      <article class="feature">
+        <div class="feature-visual cyan"><span class="big-num">01</span><div class="center-stat"><div class="value">LIVE</div><div class="caption">Production-style pipeline</div></div></div>
+        <div class="feature-body">
+          <p class="when">Aug 2024 - May 2025</p>
+          <h3>REAL-TIME CROWD MANAGEMENT SYSTEM</h3>
+          <div class="stack"><span class="chip">Python</span><span class="chip">YOLOv8</span><span class="chip">OpenCV</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Linux</span></div>
+          <ul>
+            <li>Owned small but important pipeline pieces - understood the need, wrote clean code, tested before it hit the rest of the system.</li>
+            <li>When live video broke, I traced issues from the model down to the OS and fixed them without making new messes.</li>
+            <li>Did code reviews with teammates and wrote the docs: architecture, how to deploy, how to debug.</li>
+            <li>Four of us, real deadlines - we planned early, spoke up about risks, and shipped on time.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="feature reverse">
+        <div class="feature-visual"><span class="big-num">02</span><div class="center-stat"><div class="value">97.14%</div><div class="caption">Model accuracy</div></div></div>
+        <div class="feature-body">
+          <p class="when">Jan 2024 - May 2024</p>
+          <h3>PHISHING WEBSITE DETECTION</h3>
+          <div class="stack"><span class="chip">Python</span><span class="chip">Scikit-Learn</span><span class="chip">Pandas</span><span class="chip">MySQL</span><span class="chip">Git</span></div>
+          <ul>
+            <li>Handled the project end to end - from what the user needed to the final checks.</li>
+            <li>Ran the pipeline on 36,711 records; the code had to stay correct and fast, not only on tiny samples.</li>
+            <li>Got to 97.14% accuracy the unglamorous way: unit tests and a lot of small fixes.</li>
+            <li>Designed the MySQL side for clear, solid queries, and kept Git history readable for the next person.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="scene credits-scene" id="education">
+    <div class="frame">
+      <div class="scene-label"><span class="num">04</span><div><div class="title">Education and certs</div><div class="sub">Background</div></div></div>
+      <div class="credits-grid">
+        <div class="edu-card">
+          <h4>B.TECH - AI and MACHINE LEARNING</h4>
+          <p>Nalla Malla Reddy Engineering College, Hyderabad</p>
+          <p>2021 - 2025</p>
+          <span class="cgpa">CGPA 7.0</span>
+        </div>
+        <div class="credits-block">
+          <h3>CERTIFICATIONS</h3>
+          <div class="credit-line"><span class="role">Data Analytics Job Simulation</span><span class="name">Forage · May 2025</span></div>
+          <div class="credit-line"><span class="role">AI/ML for Geodata Analysis</span><span class="name">Nov 2024</span></div>
+          <div class="credit-line"><span class="role">AI and ML · AICTE-EduSkills</span><span class="name">Nov 2023</span></div>
+          <div class="credit-line"><span class="role">Python Programming</span><span class="name">GeeksforGeeks · Nov 2023</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="end-card" id="contact">
+    <div>
+      <p class="fin">- Say hello -</p>
+      <h2>LET US TALK<br/>ABOUT A ROLE</h2>
+      <p>I am open to software work anywhere - remote, hybrid, or on-site. Python, testing, backend, or applied ML. If it sounds like a match, email me.</p>
+      <div class="end-actions">
+        <a class="btn btn-gold" href="mailto:anammanipalreddy@gmail.com">Email me</a>
+        <a class="btn btn-outline" href="tel:+916309768043">+91 63097 68043</a>
+        <a class="btn btn-outline" href="https://github.com/Manipal24" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+  <footer>© <span id="year"></span> Manipalreddy Anam · Open to remote and hybrid · Anywhere</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
