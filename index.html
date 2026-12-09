@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manipalreddy Anam - B.Tech AI &amp; ML graduate from Hyderabad. Entry-level IT fresher open to software, web, and data roles.">
+  <title>Manipalreddy Anam | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- Cinematic overlays -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <canvas id="scene-canvas" class="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- Intro overlay -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-inner">
+      <p class="intro-top">A personal portfolio</p>
+      <p class="intro-name">MANIPALREDDY ANAM</p>
+      <div class="intro-line"></div>
+      <p class="intro-sub">press enter / scroll to begin</p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#home" aria-label="Go to top">
+        <span class="brand-mark">MA</span>
+        <span class="brand-name">Manipal Reddy</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#about"><span class="nav-num">01</span>About</a></li>
+          <li><a class="nav-link" href="#skills"><span class="nav-num">02</span>Skills</a></li>
+          <li><a class="nav-link" href="#projects"><span class="nav-num">03</span>Projects</a></li>
+          <li><a class="nav-link" href="#education"><span class="nav-num">04</span>Education</a></li>
+          <li><a class="nav-link" href="#contact"><span class="nav-num">05</span>Contact</a></li>
+        </ul>
+        <a class="btn btn-small btn-primary nav-cta" href="resume.pdf" target="_blank" rel="noopener">
+          <span>Resume</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero / Scene 1 -->
+    <section class="hero scene" id="home">
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="scene-label">
+            <span class="scene-line"></span>
+            <span class="scene-text">Scene 01 / Introduction</span>
+          </p>
+          <p class="hero-kicker">Hello, I'm</p>
+          <h1 class="hero-title">
+            <span class="hero-title-line">MANIPALREDDY</span>
+            <span class="hero-title-line outline">ANAM</span>
+          </h1>
+          <p class="hero-role">
+            <span class="role-rule"></span>
+            <span class="role-static">B.Tech (AI &amp; ML) Graduate - Fresher - Hyderabad</span>
+          </p>
+          <p class="hero-lead">
+            I like building useful things with code. During my B.Tech I worked on real projects in
+            software, web development, and data. I'm looking for an entry-level IT role where I can
+            learn from a good team and grow step by step.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <span>View my work</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#contact">
+              <span>Let's talk</span>
+            </a>
+          </div>
+          <div class="hero-socials">
+            <a class="social-pill" href="https://github.com/Manipal24" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a class="social-pill" href="https://www.linkedin.com/in/manipalreddy-anam/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a class="social-pill" href="mailto:anammanipalreddy@gmail.com" aria-label="Email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="orbit-scene" id="orbit-scene">
+            <div class="orbit-glow" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring-1"></div>
+            <div class="orbit-ring orbit-ring-2"></div>
+            <div class="orbit-ring orbit-ring-3"></div>
+            <div class="orbit-core">
+              <div class="core-inner">
+                <span class="core-initials">MA</span>
+                <span class="core-label">Software Fresher</span>
+              </div>
+            </div>
+            <div class="orbit-node node-1"><span>Python</span></div>
+            <div class="orbit-node node-2"><span>SQL</span></div>
+            <div class="orbit-node node-3"><span>Web</span></div>
+            <div class="orbit-node node-4"><span>ML</span></div>
+            <div class="orbit-node node-5"><span>GitHub</span></div>
+            <div class="orbit-node node-6"><span>Git</span></div>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="stat-value">2+</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="hero-stat">
+              <span class="stat-value">97%</span>
+              <span class="stat-label">Model accuracy</span>
+            </div>
+            <div class="hero-stat">
+              <span class="stat-value">4</span>
+              <span class="stat-label">Certifications</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue">
+        <span class="scroll-cue-line"></span>
+        <span class="scroll-cue-text">Scroll</span>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>OPEN TO WORK</span><span class="marquee-star">*</span>
+        <span>SOFTWARE</span><span class="marquee-star">*</span>
+        <span>WEB DEVELOPMENT</span><span class="marquee-star">*</span>
+        <span>PYTHON</span><span class="marquee-star">*</span>
+        <span>DATA</span><span class="marquee-star">*</span>
+        <span>PROBLEM SOLVING</span><span class="marquee-star">*</span>
+        <span>OPEN TO WORK</span><span class="marquee-star">*</span>
+        <span>SOFTWARE</span><span class="marquee-star">*</span>
+        <span>WEB DEVELOPMENT</span><span class="marquee-star">*</span>
+        <span>PYTHON</span><span class="marquee-star">*</span>
+        <span>DATA</span><span class="marquee-star">*</span>
+        <span>PROBLEM SOLVING</span><span class="marquee-star">*</span>
+      </div>
+    </div>
+
+    <!-- About / Scene 2 -->
+    <section class="section section-about scene" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="frame-card">
+            <div class="frame-top">
+              <span class="frame-label">PROFILE SNAPSHOT</span>
+              <span class="frame-num">/ 01</span>
+            </div>
+            <div class="frame-photo">
+              <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80" alt="Laptop with code on screen" class="frame-img" loading="lazy">
+              <div class="frame-photo-overlay"></div>
+              <div class="frame-photo-caption">
+                <span class="caption-big">MANIPAL</span>
+                <span class="caption-small">Hyderabad, India</span>
+              </div>
+            </div>
+            <div class="frame-info">
+              <div class="frame-info-row">
+                <span class="frame-info-label">Degree</span>
+                <span class="frame-info-value">B.Tech - AI &amp; ML (2025)</span>
+              </div>
+              <div class="frame-info-row">
+                <span class="frame-info-label">Looking for</span>
+                <span class="frame-info-value">Entry-level IT role</span>
+              </div>
+              <div class="frame-info-row">
+                <span class="frame-info-label">Strength</span>
+                <span class="frame-info-value">Consistent learner</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <p class="scene-label">
+            <span class="scene-line"></span>
+            <span class="scene-text">Scene 02 / About</span>
+          </p>
+          <h2 class="section-heading">A fresher with<br><span class="heading-accent">real project experience.</span></h2>
+          <p class="about-text">
+            I'm Manipalreddy Anam, a 2025 B.Tech graduate in Artificial Intelligence and Machine Learning
+            from Nalla Malla Reddy Engineering College, Hyderabad. I enjoy learning by building things, not
+            just reading about them.
+          </p>
+          <p class="about-text">
+            During college I worked on projects like a real-time crowd management system and a phishing
+            website detection model. Those projects taught me how to work with a team, handle real data,
+            and keep improving until something actually works.
+          </p>
+          <p class="about-text">
+            I'm looking for an entry-level role in software, web, data, or any IT field where I can
+            contribute and grow. I bring curiosity, patience, and the habit of finishing what I start.
+          </p>
+          <div class="about-signals">
+            <div class="signal">
+              <span class="signal-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <div>
+                <p class="signal-title">Build</p>
+                <p class="signal-text">I like turning ideas into working projects.</p>
+              </div>
+            </div>
+            <div class="signal">
+              <span class="signal-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <div>
+                <p class="signal-title">Team</p>
+                <p class="signal-text">Comfortable working with others and learning from feedback.</p>
+              </div>
+            </div>
+            <div class="signal">
+              <span class="signal-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+              <div>
+                <p class="signal-title">Finish</p>
+                <p class="signal-text">I care about getting the details right.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills / Scene 3 -->
+    <section class="section section-skills scene" id="skills">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="scene-label">
+              <span class="scene-line"></span>
+              <span class="scene-text">Scene 03 / Skills</span>
+            </p>
+            <h2 class="section-heading">Tools I work with.</h2>
+          </div>
+          <p class="section-desc">Technologies I picked up through coursework, projects, and practice.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card tilt-card">
+            <div class="skill-card-top">
+              <span class="skill-card-num">01</span>
+              <div class="skill-card-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+            </div>
+            <h3 class="skill-card-title">Programming</h3>
+            <p class="skill-card-desc">The languages I use to build logic and solve problems.</p>
+            <div class="skill-tags">
+              <span class="tag">Python</span>
+              <span class="tag">SQL</span>
+            </div>
+          </article>
+
+          <article class="skill-card tilt-card">
+            <div class="skill-card-top">
+              <span class="skill-card-num">02</span>
+              <div class="skill-card-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+            </div>
+            <h3 class="skill-card-title">Web</h3>
+            <p class="skill-card-desc">Building clean pages and simple, usable interfaces.</p>
+            <div class="skill-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+            </div>
+          </article>
+
+          <article class="skill-card tilt-card">
+            <div class="skill-card-top">
+              <span class="skill-card-num">03</span>
+              <div class="skill-card-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+            </div>
+            <h3 class="skill-card-title">Data</h3>
+            <p class="skill-card-desc">Working with data to find patterns and useful answers.</p>
+            <div class="skill-tags">
+              <span class="tag">Data analysis</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Machine learning</span>
+            </div>
+          </article>
+
+          <article class="skill-card tilt-card">
+            <div class="skill-card-top">
+              <span class="skill-card-num">04</span>
+              <div class="skill-card-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+            </div>
+            <h3 class="skill-card-title">Tools</h3>
+            <p class="skill-card-desc">Tools that help me code, debug, and collaborate.</p>
+            <div class="skill-tags">
+              <span class="tag">VS Code</span>
+              <span class="tag">Eclipse</span>
+              <span class="tag">GitHub</span>
+            </div>
+          </article>
+
+          <article class="skill-card tilt-card">
+            <div class="skill-card-top">
+              <span class="skill-card-num">05</span>
+              <div class="skill-card-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+            </div>
+            <h3 class="skill-card-title">Professional</h3>
+            <p class="skill-card-desc">Habits that help me work well with people.</p>
+            <div class="skill-tags">
+              <span class="tag">Communication</span>
+              <span class="tag">Collaboration</span>
+              <span class="tag">Problem solving</span>
+            </div>
+          </article>
+
+          <article class="skill-card tilt-card">
+            <div class="skill-card-top">
+              <span class="skill-card-num">06</span>
+              <div class="skill-card-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </div>
+            </div>
+            <h3 class="skill-card-title">Learning</h3>
+            <p class="skill-card-desc">The mindset I bring to every new challenge.</p>
+            <div class="skill-tags">
+              <span class="tag">Quick learner</span>
+              <span class="tag">Curious</span>
+              <span class="tag">Consistent</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects / Scene 4 -->
+    <section class="section section-projects scene" id="projects">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="scene-label">
+              <span class="scene-line"></span>
+              <span class="scene-text">Scene 04 / Projects</span>
+            </p>
+            <h2 class="section-heading">Things I've built.</h2>
+          </div>
+          <p class="section-desc">A few projects from my B.Tech that gave me real hands-on experience.</p>
+        </div>
+
+        <div class="projects-list">
+          <article class="project-card tilt-card">
+            <div class="project-media">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80" alt="Data dashboard on a screen" class="project-img" loading="lazy">
+              <div class="project-media-overlay"></div>
+              <div class="project-media-top">
+                <span class="project-index">01</span>
+                <span class="project-badge">Web App</span>
+              </div>
+              <div class="project-media-bottom">
+                <div class="project-stat">
+                  <span class="project-stat-value">Live</span>
+                  <span class="project-stat-label">Dashboard updates</span>
+                </div>
+                <div class="project-stat">
+                  <span class="project-stat-value">Team</span>
+                  <span class="project-stat-label">Project</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-type">Team Project</span>
+                <span class="project-date">Jan 2025 - Apr 2025</span>
+              </div>
+              <h3 class="project-title">Real-Time Crowd<br>Management System</h3>
+              <p class="project-desc">
+                A web application that shows live crowd density and helps manage entry flow.
+                I worked on the interface and the live dashboard so the information was easy to
+                understand at a glance.
+              </p>
+              <ul class="project-points">
+                <li><span class="point-marker"></span><span>Built an admin dashboard with live updates for crowd monitoring.</span></li>
+                <li><span class="point-marker"></span><span>Added booking and QR-code based entry management.</span></li>
+                <li><span class="point-marker"></span><span>Designed the UI to stay clear and usable during busy situations.</span></li>
+              </ul>
+              <div class="project-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Dashboard</span>
+                <span class="tag">QR</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card tilt-card reverse">
+            <div class="project-media">
+              <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1400&q=80" alt="Code on a screen representing security and data" class="project-img" loading="lazy">
+              <div class="project-media-overlay"></div>
+              <div class="project-media-top">
+                <span class="project-index">02</span>
+                <span class="project-badge">Machine Learning</span>
+              </div>
+              <div class="project-media-bottom">
+                <div class="project-stat">
+                  <span class="project-stat-value">97.14%</span>
+                  <span class="project-stat-label">Model accuracy</span>
+                </div>
+                <div class="project-stat">
+                  <span class="project-stat-value">36,711</span>
+                  <span class="project-stat-label">Records used</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-type">Personal Project</span>
+                <span class="project-date">Jun 2024 - Jul 2024</span>
+              </div>
+              <h3 class="project-title">Phishing Website<br>Detection</h3>
+              <p class="project-desc">
+                A machine learning project that checks whether a website is safe or suspicious.
+                I worked on the full data pipeline, from raw data to a working model.
+              </p>
+              <ul class="project-points">
+                <li><span class="point-marker"></span><span>Collected and cleaned a dataset of 36,711 website records.</span></li>
+                <li><span class="point-marker"></span><span>Trained a model that reached 97.14% accuracy on test data.</span></li>
+                <li><span class="point-marker"></span><span>Learned how to handle data, features, and model evaluation properly.</span></li>
+              </ul>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">Scikit-learn</span>
+                <span class="tag">Data Cleaning</span>
+                <span class="tag">ML</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education / Scene 5 -->
+    <section class="section section-education scene" id="education">
+      <div class="container edu-grid">
+        <div class="edu-column">
+          <p class="scene-label">
+            <span class="scene-line"></span>
+            <span class="scene-text">Scene 05 / Education</span>
+          </p>
+          <h2 class="section-heading">Education.</h2>
+
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="timeline-marker">
+                <span class="timeline-dot"></span>
+                <span class="timeline-line"></span>
+              </div>
+              <div class="timeline-card">
+                <p class="timeline-date">2021 - 2025</p>
+                <h3 class="timeline-title">B.Tech in AI &amp; ML</h3>
+                <p class="timeline-place">Nalla Malla Reddy Engineering College, Hyderabad</p>
+                <div class="timeline-meta">
+                  <span class="badge-pill">CGPA 7.0</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="focus-card">
+            <p class="focus-label">Main focus</p>
+            <p class="focus-text">Building practical skills through projects, learning the fundamentals well, and getting ready for real work.</p>
+          </div>
+        </div>
+
+        <div class="edu-column">
+          <p class="scene-label">
+            <span class="scene-line"></span>
+            <span class="scene-text">Scene 05 / Certifications</span>
+          </p>
+          <h2 class="section-heading">Certifications.</h2>
+
+          <div class="cert-list">
+            <article class="cert-card">
+              <div class="cert-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <div class="cert-body">
+                <p class="cert-title">My SQL Basics</p>
+                <p class="cert-issuer">Great Learning</p>
+              </div>
+              <p class="cert-date">Jul 2025</p>
+            </article>
+
+            <article class="cert-card">
+              <div class="cert-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <div class="cert-body">
+                <p class="cert-title">Python for Beginners</p>
+                <p class="cert-issuer">Simplilearn</p>
+              </div>
+              <p class="cert-date">Oct 2024</p>
+            </article>
+
+            <article class="cert-card">
+              <div class="cert-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <div class="cert-body">
+                <p class="cert-title">Project Management Fundamentals</p>
+                <p class="cert-issuer">IBM SkillsBuild</p>
+              </div>
+              <p class="cert-date">Aug 2024</p>
+            </article>
+
+            <article class="cert-card">
+              <div class="cert-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <div class="cert-body">
+                <p class="cert-title">Web Development Fundamentals</p>
+                <p class="cert-issuer">IBM SkillsBuild</p>
+              </div>
+              <p class="cert-date">Aug 2024</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Scene 6 -->
+    <section class="section section-contact scene" id="contact">
+      <div class="container contact-wrap">
+        <div class="contact-copy">
+          <p class="scene-label">
+            <span class="scene-line"></span>
+            <span class="scene-text">Scene 06 / Contact</span>
+          </p>
+          <h2 class="section-heading">Let's build<br><span class="heading-accent">something together.</span></h2>
+          <p class="section-desc">I'm open to entry-level IT opportunities. If you think I'd be a good fit for your team, I'd love to hear from you.</p>
+
+          <div class="contact-direct">
+            <div class="contact-direct-item">
+              <span class="contact-direct-label">Email</span>
+              <a class="contact-direct-value" href="mailto:anammanipalreddy@gmail.com">anammanipalreddy@gmail.com</a>
+            </div>
+            <div class="contact-direct-item">
+              <span class="contact-direct-label">Location</span>
+              <span class="contact-direct-value">Hyderabad, India</span>
+            </div>
+          </div>
+
+          <a class="btn btn-primary contact-cta" href="mailto:anammanipalreddy@gmail.com">
+            <span>Send a message</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <div class="contact-cards">
+          <a class="contact-card" href="mailto:anammanipalreddy@gmail.com">
+            <div class="contact-card-top">
+              <span class="contact-card-label">Email</span>
+              <span class="contact-card-arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <p class="contact-card-value">anammanipalreddy@gmail.com</p>
+          </a>
+
+          <a class="contact-card" href="https://www.linkedin.com/in/manipalreddy-anam/" target="_blank" rel="noopener">
+            <div class="contact-card-top">
+              <span class="contact-card-label">LinkedIn</span>
+              <span class="contact-card-arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <p class="contact-card-value">linkedin.com/in/manipalreddy-anam</p>
+          </a>
+
+          <a class="contact-card" href="https://github.com/Manipal24" target="_blank" rel="noopener">
+            <div class="contact-card-top">
+              <span class="contact-card-label">GitHub</span>
+              <span class="contact-card-arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <p class="contact-card-value">github.com/Manipal24</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small">MA</span>
+        <div>
+          <p class="footer-name">Manipalreddy Anam</p>
+          <p class="footer-tag">Built with care in Hyderabad</p>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a class="footer-icon-link" href="https://github.com/Manipal24" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a class="footer-icon-link" href="https://www.linkedin.com/in/manipalreddy-anam/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a class="footer-icon-link" href="mailto:anammanipalreddy@gmail.com" aria-label="Email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+        <p class="footer-copy">&copy; <span id="footer-year"></span> Manipalreddy Anam</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

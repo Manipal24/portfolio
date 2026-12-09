@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Portrait placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8efe9"/>
+      <stop offset="100%" stop-color="#d7e5df"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3a6f63"/>
+      <stop offset="100%" stop-color="#244f46"/>
+    </linearGradient>
+    <pattern id="dots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#2f6f62" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#dots)"/>
+  <circle cx="620" cy="180" r="220" fill="#2f6f62" fill-opacity="0.06"/>
+  <circle cx="120" cy="860" r="260" fill="#c9a58c" fill-opacity="0.12"/>
+  <path d="M0 760 C 160 700, 280 820, 420 780 C 560 740, 640 700, 800 730 L 800 1000 L 0 1000 Z" fill="#2f6f62" fill-opacity="0.07"/>
+  <g transform="translate(400 470)">
+    <circle cx="0" cy="-70" r="118" fill="#f6f4ef" stroke="#d7e2dd" stroke-width="3"/>
+    <path d="M-78 -40 C -70 -140, 70 -140, 78 -40 C 88 20, 60 72, 0 88 C -60 72, -88 20, -78 -40 Z" fill="#e7d8cc"/>
+    <path d="M-82 -35 C -72 -150, 72 -150, 82 -35 C 70 -78, 30 -98, 0 -98 C -30 -98, -70 -78, -82 -35 Z" fill="#3f3a36"/>
+    <path d="M-30 -30 C -18 -18, -10 -18, 0 -26 C 10 -18, 18 -18, 30 -30" fill="none" stroke="#8a7668" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="-28" cy="-8" r="5" fill="#3f3a36"/>
+    <circle cx="28" cy="-8" r="5" fill="#3f3a36"/>
+    <path d="M-18 38 C -8 48, 8 48, 18 38" fill="none" stroke="#8a7668" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-170 330 C -150 190, -70 130, 0 120 C 70 130, 150 190, 170 330 Z" fill="url(#ink)"/>
+  </g>
+  <text x="400" y="900" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#2f5f56" text-anchor="middle">Manipalreddy Anam</text>
+  <text x="400" y="945" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#6b7280" text-anchor="middle" letter-spacing="4">PORTFOLIO</text>
+</svg>
